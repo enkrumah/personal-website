@@ -20,21 +20,22 @@ export const experience: Experience[] = [
   {
     id: "expedia",
     company: "Expedia Group",
-    role: "Product Manager III, Personalization & Recommendations",
+    role: "Product Manager",
     location: "Seattle, WA",
     dates: "August 2026 to Present",
     current: true,
     preview:
-      "Recommendations after lodging is booked: what to do next, and what else the trip needs.",
+      "Trip Completion across Attach and Packages: discover, book, and get more from the trip.",
     summary:
-      "Since August 2026 I have owned Trip Completion recommendations. Lodging is already booked. The product suggests things to do, and other parts of the trip. I work with engineering, design, data science, and analytics on what to show, how to rank it, and whether to keep it. I have also been asked to look past a single module at the rest of the trip.",
+      "I own product strategy and roadmap for Trip Completion across Attach and Packages, helping travelers discover, book, and maximize the value of their trips. I work with engineering, data science, and analytics on recommendations, personalization, ranking, and experimentation.",
     highlights: [
-      "Own Trip Completion recommendations, since August 2026, for travelers who have already booked lodging: things to do, and other parts of the trip.",
-      "Work with engineering, design, data science, and analytics on what to show, how to rank it, and how to judge whether it helped.",
-      "Asked to look past a single recommendation module at the rest of the trip.",
+      "Own product strategy and roadmap for Trip Completion experiences across Attach and Packages, helping travelers discover, book, and maximize the value of their trips.",
+      "Partner with engineering, data science, and analytics to develop and evaluate consumer product experiences across recommendations, personalization, ranking, and experimentation.",
     ],
     focus: [
       "Trip Completion",
+      "Attach",
+      "Packages",
       "Personalization",
       "Recommendations",
       "Ranking",
@@ -88,12 +89,13 @@ export const experience: Experience[] = [
     location: "Cupertino, CA",
     dates: "August 2017 to April 2020",
     preview:
-      "Test automation and release operations for MacBook through the Apple Silicon transition.",
+      "Test automation, release quality, and bug tracking for MacBook Air, Pro, and Mini.",
     summary:
-      "I built test automation, scripts, and data dashboards for MacBook QA, and ran bug tracking and release operations across MacBook Air, Pro, and Mini during the Apple Silicon transition.",
+      "I built test automation, scripts, and data dashboards for MacBook QA, wrote test plans, and ran bug tracking and release operations across MacBook Air, Pro, and Mini.",
     highlights: [
       "Built test automation frameworks, scripts, and data dashboards for MacBook QA, scaling device coverage from 1 to 5 configurations and improving defect resolution visibility during the Apple Silicon transition.",
-      "Ran bug tracking and release operations across MacBook Air, Pro, and Mini during the Apple Silicon transition, and worked with Engineering Program Managers on fixes and release readiness.",
+      "Developed test plans for feature releases, performed regression testing, and triaged defects to ensure software quality and release readiness.",
+      "Managed bug tracking and release operations across MacBook Air, Pro, and Mini, partnering with Engineering Program Managers to prioritize critical fixes and coordinate release readiness.",
     ],
     focus: ["MacBook QA", "Test automation", "Apple Silicon"],
   },

@@ -17,11 +17,14 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <header id={id} className={cn("scroll-mt-24 border-t border-line pt-16 sm:pt-20", className)}>
+    <header
+      id={id}
+      className={cn("scroll-mt-24 border-t border-line pt-14 sm:pt-16", className)}
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           {eyebrow ? (
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
               {eyebrow}
             </p>
           ) : null}

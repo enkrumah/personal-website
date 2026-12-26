@@ -38,7 +38,7 @@ export function CaseStudyLayout({
   return (
     <article>
       <Container>
-        <div className="pt-16 sm:pt-20">
+        <div className="pt-12 sm:pt-16">
           <Link
             href="/work"
             className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
@@ -48,7 +48,7 @@ export function CaseStudyLayout({
           </Link>
         </div>
         <header className="pt-8">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
             Case study
           </p>
           <h1 className="mt-3 max-w-4xl font-serif text-5xl tracking-tight text-balance sm:text-6xl">
@@ -66,7 +66,7 @@ export function CaseStudyLayout({
           </ul>
           {visit ? <div className="mt-8">{visit}</div> : null}
         </header>
-        <div className="mt-10 border border-line">
+        <div className="mt-10">
           <ProjectVisual
             name={project.name}
             imageSrc={project.imageSrc}

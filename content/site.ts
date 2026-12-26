@@ -5,8 +5,9 @@ export const site = {
   role: "Product Manager",
   employer: "Expedia Group",
   title: "Ebenezer Nkrumah | Product Manager",
+  location: "Seattle, WA",
   description:
-    "Ebenezer Nkrumah is a product manager at Expedia Group, working on recommendations for trips that are already booked.",
+    "Ebenezer Nkrumah is a product manager at Expedia Group, working on Trip Completion across Attach and Packages.",
   /**
    * Canonical origin. Set NEXT_PUBLIC_SITE_URL to the production origin,
    * with no trailing slash. Development uses localhost. Production does not:

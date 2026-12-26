@@ -10,15 +10,15 @@ export function PageHeader({
   description?: string;
 }) {
   return (
-    <header className="pt-16 pb-16 sm:pt-20 sm:pb-20">
+    <header className="pt-12 pb-12 sm:pt-16 sm:pb-16">
       {eyebrow ? (
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
           {eyebrow}
         </p>
       ) : null}
       <h1
         className={cn(
-          "max-w-4xl font-serif text-4xl tracking-tight text-balance sm:text-6xl",
+          "max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-balance sm:text-6xl",
           eyebrow && "mt-3",
         )}
       >

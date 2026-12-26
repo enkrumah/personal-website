@@ -6,7 +6,7 @@ export function CareerProof() {
       {home.experience.roles.map((role) => (
         <li
           key={role.company}
-          className="grid gap-3 border-b border-line py-8 sm:grid-cols-12 sm:gap-8"
+          className="grid gap-3 border-b border-line py-7 sm:grid-cols-12 sm:gap-8"
         >
           <div className="sm:col-span-4">
             <p className="font-medium">{role.company}</p>

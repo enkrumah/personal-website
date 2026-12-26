@@ -21,7 +21,7 @@ export function ProjectVisual({
 }) {
   if (imageSrc) {
     return (
-      <div className="w-full bg-[#1c1916]">
+      <div className="w-full bg-[#10151e]">
         <Image
           src={imageSrc}
           alt={imageAlt}

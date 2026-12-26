@@ -6,7 +6,7 @@ export function ContactBand() {
   return (
     <section>
       <Container>
-        <div className="border-t border-line py-16 sm:py-20">
+        <div className="border-t border-line py-14 sm:py-16">
           <h2 className="max-w-2xl font-serif text-4xl tracking-tight text-balance sm:text-5xl">
             {home.contact.title}
           </h2>

@@ -1,5 +1,5 @@
 export const resumeSummary =
-  "Product manager at Expedia Group, working on recommendations for trips that are already booked. Before that, technical product management at Microsoft, where connectors and APIs reached 150 enterprise customers and usage grew 30% in eight months, and software engineering at Apple. A product internship at ServiceNow during business school.";
+  "Product manager with a software engineering background, building and launching consumer, cloud, and AI products across Expedia Group, Microsoft Azure, Apple, and ServiceNow. Adoption of the Microsoft work reached 150 enterprise customers, with 30% usage growth in eight months. Independently built and launched Vybemovies, which grew to 300 monthly active users.";
 
 export const skillGroups = [
   {
@@ -12,6 +12,7 @@ export const skillGroups = [
       "Customer Discovery",
       "A/B Testing & Experimentation",
       "AI/ML Product Development",
+      "Retrieval-Augmented Generation (RAG)",
       "Search & Recommendation",
       "AI Evaluation",
       "KPI & Metrics Design",
@@ -28,6 +29,7 @@ export const skillGroups = [
       "SQL",
       "PostgreSQL",
       "pgvector",
+      "Tableau",
       "OpenAI API",
       "FastAPI",
       "React",
@@ -79,14 +81,14 @@ export const certifications = [
 
 export const resumeProject = {
   name: "Vybemovies",
-  detail: "AI movie search and recommendation app",
+  detail: "AI search and recommendation for movies, series, and anime",
   links: [
-    { label: "vybemoves.com", href: "https://vybemoves.com" },
-    { label: "GitHub", href: "https://github.com/enkrumah/movie-recs-v2" },
+    { label: "vybemovies.com", href: "https://vybemovies.com" },
+    { label: "GitHub", href: "https://github.com/enkrumah" },
   ],
   highlights: [
-    "Conceived, built, and launched Vybemovies, an AI-powered movie discovery platform enabling natural-language search across a catalog of 900K+ movies.",
-    "Built a multi-stage AI-native search and recommendation pipeline using OpenAI embeddings, pgvector semantic search, hybrid retrieval, personalization signals, and GPT-4o mini reranking on a FastAPI, React, and PostgreSQL stack.",
-    "Designed search quality evaluation frameworks and A/B tests across Fast, Smart, and Hybrid search modes, using NDCG, Precision, Recall, MRR, ground-truth evaluation, and LLM-as-a-Judge scoring to measure retrieval and ranking.",
+    "Conceived, built, and launched an AI-powered movie discovery platform spanning 900K+ movies, organically growing adoption to 300 monthly active users (MAU).",
+    "Architected three distinct search modes using RAG, OpenAI embeddings, PostgreSQL/pgvector, and multi-signal ranking, evolving from single-query semantic retrieval to multi-query expansion and LLM reranking, improving average search relevance by 12% and highly relevant results from 52% to 72%.",
+    "Designed and implemented search quality evaluation frameworks and A/B tests, leveraging NDCG, Precision, Recall, MRR, ground-truth evaluation, and LLM-as-a-Judge to evaluate retrieval quality, ranking performance, and relevance-latency tradeoffs.",
   ],
 } as const;

@@ -18,7 +18,7 @@ export default function ContactPage() {
   const formReady = contactDeliveryConfigured();
 
   return (
-    <Container className="pb-24">
+    <Container className="pb-20">
       <PageHeader
         eyebrow="Contact"
         title="Tell me what you are working on."

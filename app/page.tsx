@@ -6,7 +6,6 @@ import { Container } from "@/components/layout/Container";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTA } from "@/components/ui/CTA";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { home } from "@/content/home";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -24,48 +23,57 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      {project ? (
-        <section id="vybemoves" className="pb-16 sm:pb-20">
-          <Container>
-            <SectionHeader
-              eyebrow={home.vybemoves.eyebrow}
-              title={home.vybemoves.title}
-              description={home.vybemoves.description}
-            />
-            <div className="mt-8">
-              <CTA href={home.vybemoves.href}>{home.vybemoves.action}</CTA>
-            </div>
-            <Link
-              href={home.vybemoves.href}
-              aria-label="View the Vybemovies case study"
-              className="mt-8 block"
-            >
-              <ProjectVisual
-                name={project.name}
-                imageSrc={project.imageSrc}
-                imageAlt={project.imageAlt}
-                imageWidth={project.imageWidth}
-                imageHeight={project.imageHeight}
-              />
-            </Link>
-          </Container>
-        </section>
-      ) : null}
-      <section id="experience" className="pb-16 sm:pb-20">
+      <section id="experience" className="pb-6">
         <Container>
-          <div className="border-t border-line pt-16 sm:pt-20">
-            <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
-              {home.experience.eyebrow}
-            </h2>
-            <CareerProof />
-            <div className="pt-6">
+          <div className="border-t border-line pt-14 sm:pt-16">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
+                {home.experience.eyebrow}
+              </h2>
               <CTA href="/experience" variant="text">
                 {home.experience.action}
               </CTA>
             </div>
+            <CareerProof />
           </div>
         </Container>
       </section>
+      {project ? (
+        <section id="vybemoves" className="pb-6">
+          <Container>
+            <div className="border-t border-line pt-14 sm:pt-16">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
+                {home.vybemoves.eyebrow}
+              </p>
+              <h2 className="mt-3 max-w-2xl font-serif text-3xl tracking-tight text-balance sm:text-4xl">
+                {home.vybemoves.title}
+              </h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+                {home.vybemoves.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <CTA href={home.vybemoves.href}>{home.vybemoves.action}</CTA>
+                <CTA href={home.vybemoves.productUrl} external variant="secondary">
+                  {home.vybemoves.visit}
+                </CTA>
+              </div>
+              <Link
+                href={home.vybemoves.href}
+                aria-label="View the Vybemovies case study"
+                className="mt-8 block"
+              >
+                <ProjectVisual
+                  name={project.name}
+                  imageSrc={project.imageSrc}
+                  imageAlt={project.imageAlt}
+                  imageWidth={project.imageWidth}
+                  imageHeight={project.imageHeight}
+                />
+              </Link>
+            </div>
+          </Container>
+        </section>
+      ) : null}
       <ContactBand />
       <JsonLd data={personJsonLd()} />
     </>

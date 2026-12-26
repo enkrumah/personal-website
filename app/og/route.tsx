@@ -15,8 +15,8 @@ export function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#161412",
-          color: "#f4f1eb",
+          background: "#152033",
+          color: "#f4efe6",
           padding: "72px",
         }}
       >
@@ -24,7 +24,7 @@ export function GET() {
           style={{
             fontSize: 20,
             letterSpacing: 4,
-            color: "#cbbba6",
+            color: "#c5d4e8",
             fontFamily: "sans-serif",
           }}
         >
@@ -39,12 +39,12 @@ export function GET() {
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.35,
-              color: "#d5cfc6",
+              color: "#d5deea",
               maxWidth: 860,
               fontFamily: "sans-serif",
             }}
           >
-            AI-powered consumer products, search, and recommendations.
+            Recommendations, personalization, and products that have to understand intent.
           </div>
         </div>
       </div>

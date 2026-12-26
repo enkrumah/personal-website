@@ -6,13 +6,13 @@ Personal portfolio. Next.js, TypeScript, Tailwind CSS, and MDX. Content is stati
 
 `app/` is the App Router. Each route composes layout and content. `app/contact/actions.ts` and `app/api/contact/route.ts` both call `lib/contact.ts`.
 
-`content/` holds the site facts, résumé, experience, about, projects, and the Vybemoves case study (`vybemoves.mdx` plus `vybemoves-data.ts`). The public product name is Vybemoves, live at vybemoves.com. Writing stays out of the nav until `content/writing/index.ts` has posts and the matching routes exist.
+`content/` holds the site facts, résumé, experience, about, projects, and the Vybemovies case study (`vybemoves.mdx` plus `vybemoves-data.ts`). The public product name is Vybemovies, live at vybemovies.com. Writing stays out of the nav until `content/writing/index.ts` has posts and the matching routes exist.
 
 `components/` is presentation. Client components are the nav, theme, contact form, résumé actions, and analytics clicks.
 
 `lib/` is the shared seams: contact validation and delivery, SEO helpers, JSON-LD, and analytics.
 
-`public/` holds the portrait, the Vybemoves screenshot, and the résumé PDF.
+`public/` holds the portrait, the Vybemovies screenshots, and the résumé PDF.
 
 ## Local
 

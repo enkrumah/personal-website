@@ -15,7 +15,7 @@ export default function Error({
       <button
         type="button"
         onClick={reset}
-        className="mt-8 inline-flex bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-highlight hover:text-foreground"
+        className="mt-8 inline-flex bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-foreground hover:text-background"
       >
         Try again
       </button>

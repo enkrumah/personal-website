@@ -5,8 +5,9 @@ import { cn } from "@/lib/cn";
 
 const variants = {
   primary:
-    "bg-foreground text-background hover:bg-highlight hover:text-foreground",
-  secondary: "border border-line bg-transparent text-foreground hover:bg-highlight",
+    "bg-accent text-accent-foreground hover:bg-foreground hover:text-background",
+  secondary:
+    "border border-line bg-transparent text-foreground hover:border-foreground",
   text: "px-0 py-0 text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground",
 } as const;
 

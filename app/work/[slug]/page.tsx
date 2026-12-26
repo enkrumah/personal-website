@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CaseStudyBody, hasCaseStudy } from "@/components/projects/CaseStudyBody";
 import { CaseStudyLayout } from "@/components/projects/CaseStudyLayout";
+import { Container } from "@/components/layout/Container";
 import { getProject, projects } from "@/content/projects";
 import { createMetadata } from "@/lib/seo";
 
@@ -30,7 +32,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function CaseStudyPage({
+async function CaseStudyContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -46,5 +48,23 @@ export default async function CaseStudyPage({
     <CaseStudyLayout project={project}>
       <CaseStudyBody slug={slug} />
     </CaseStudyLayout>
+  );
+}
+
+export default function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <Container className="py-24">
+          <p className="text-sm text-muted">Loading the case study.</p>
+        </Container>
+      }
+    >
+      <CaseStudyContent params={params} />
+    </Suspense>
   );
 }

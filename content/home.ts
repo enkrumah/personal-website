@@ -1,17 +1,33 @@
 /**
  * Homepage copy. Components render these strings; they do not author them.
- * Microsoft figures are the résumé's, scoped to the connector and API work.
+ * Figures are the résumé's.
  */
 export const home = {
   hero: {
-    title: "I work on recommendations and personalization.",
-    lede: "At Expedia Group, a traveler has already booked a place to stay. I work on what the trip suggests next.",
+    kicker: "Product Manager · Seattle",
+    title: "Ebenezer Nkrumah",
+    work: "I work on recommendations and personalization.",
+    lede: "At Expedia Group, I work on Trip Completion across Attach and Packages, helping travelers discover, book, and get more from the trip.",
   },
+  metrics: [
+    {
+      value: "150",
+      label: "Enterprise customers on the Microsoft connectors and APIs.",
+    },
+    {
+      value: "30%",
+      label: "Usage growth in eight months on that same work.",
+    },
+    {
+      value: "300",
+      label: "Monthly active users on Vybemovies, the product I built.",
+    },
+  ],
   proof: [
     {
       label: "Current",
       title: "Expedia Group",
-      detail: "Product Manager, recommendations and personalization",
+      detail: "Product Manager, Trip Completion",
     },
     {
       label: "Previously",
@@ -45,9 +61,9 @@ export const home = {
     roles: [
       {
         company: "Expedia Group",
-        role: "Product Manager III, Personalization & Recommendations",
+        role: "Product Manager",
         dates: "August 2026 to Present",
-        body: "Since August 2026 I have worked on Trip Completion. Lodging is already booked. The product suggests things to do, and the other parts of the trip.",
+        body: "I own product strategy and roadmap for Trip Completion across Attach and Packages. The work is recommendations, personalization, ranking, and whether a change helped.",
       },
       {
         company: "ServiceNow",
@@ -75,17 +91,19 @@ export const home = {
         company: "Apple",
         role: "Software Engineer",
         dates: "August 2017 to April 2020",
-        body: "I worked on test automation and release operations for MacBook through the Apple Silicon transition.",
+        body: "I worked on test automation, release quality, and bug tracking for MacBook Air, Pro, and Mini.",
       },
     ],
   },
   vybemoves: {
     eyebrow: "Vybemovies",
-    title: "A movie product I built on my own",
+    title: "A discovery product I built on my own",
     description:
-      "You can describe a feeling instead of a title. The case study is how the search decides what to show, and how I tell whether it worked.",
+      "You can describe a feeling instead of a title. It finds movies, series, and anime. It is live at vybemovies.com, with 300 monthly active users.",
     action: "View the case study",
+    visit: "Try Vybemovies",
     href: "/work/vybemoves",
+    productUrl: "https://vybemovies.com",
   },
   contact: {
     title: "If you work on how people choose, I would like to hear about it.",

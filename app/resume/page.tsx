@@ -57,23 +57,23 @@ export const metadata = createMetadata({
 
 export default function ResumePage() {
   return (
-    <Container className="pb-24">
+    <Container className="pb-20">
       <article>
-        <header className="grid items-start gap-8 pt-16 pb-16 sm:pt-20 sm:pb-20 lg:grid-cols-12 lg:gap-8">
-          <figure className="lg:col-span-4">
-            <div className="relative aspect-[5/4] overflow-hidden bg-highlight lg:aspect-[4/5]">
+        <header className="grid items-start gap-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
+          <figure className="lg:hidden">
+            <div className="relative h-24 w-24 overflow-hidden rounded-full bg-highlight">
               <Image
                 src="/images/ebenezer-nkrumah.jpg"
                 alt="Ebenezer Nkrumah"
                 fill
                 preload
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover object-[center_22%]"
+                sizes="96px"
+                className="object-cover object-[center_18%]"
               />
             </div>
           </figure>
-          <div className="lg:col-span-8">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
               Résumé
             </p>
             <h1 className="mt-3 font-serif text-4xl tracking-tight text-balance sm:text-6xl">

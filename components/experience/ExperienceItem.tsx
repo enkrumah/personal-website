@@ -8,8 +8,8 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       className={cn(
         "border-t border-line",
         experience.current
-          ? "-mx-6 bg-highlight px-6 py-14 sm:py-16"
-          : "py-12",
+          ? "-mx-5 bg-highlight px-5 py-12 lg:-mx-12 lg:px-12"
+          : "py-10",
       )}
     >
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">

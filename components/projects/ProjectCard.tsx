@@ -17,12 +17,7 @@ export function ProjectCard({
   const feature = layout === "feature";
 
   return (
-    <article
-      className={cn(
-        "border border-line bg-card transition-colors duration-200 hover:border-foreground/30",
-        feature && "overflow-hidden",
-      )}
-    >
+    <article className={cn(feature && "overflow-hidden")}>
       <ProjectVisual
         name={project.name}
         imageSrc={project.imageSrc}
@@ -31,7 +26,7 @@ export function ProjectCard({
         imageHeight={project.imageHeight}
         priority={priority}
       />
-      <div className={cn("p-6 sm:p-8", feature && "sm:p-10")}>
+      <div className="pt-6">
         <ul className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag}>

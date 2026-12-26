@@ -10,7 +10,7 @@ export const about = {
     "I studied mathematics and computer science at Fisk University. The two still sit together in how I work. I want to be precise about what a system is doing, and precise about the question it is supposed to answer.",
     "Apple was the first job. I interned in reliability testing across macOS and iOS, then worked on MacBook through the Apple Silicon transition, close to how a product is built, tested, and shipped. Microsoft moved me toward technical product management and the products developers use: APIs, connectors, and Azure Stream Analytics.",
     "What I wanted next was the decision itself: who it is for, what should be built, and whether it worked once engineering, design, and data had a hand in it. I went to Emory's Goizueta Business School for an MBA in strategy and finance, and during school I was a senior product manager intern at ServiceNow.",
-    "Those were not unrelated jobs. The line runs from understanding systems, to building them, to deciding what they should do. I am now a product manager at Expedia Group on Trip Completion, working on personalization and recommendations that help travelers complete and enhance their trips.",
+    "Those were not unrelated jobs. The line runs from understanding systems, to building them, to deciding what they should do. I am now a product manager at Expedia Group on Trip Completion across Attach and Packages, helping travelers discover, book, and get more from the trip.",
   ],
   productIntro:
     "The products I care about are the ones where a person's behavior, a product decision, and the system underneath all have to be held at once.",
@@ -33,9 +33,9 @@ export const about = {
     },
   ],
   building: {
-    lead: "I built Vybemovies because movie discovery is an interesting search and recommendation problem. A traditional catalog search works when someone knows what they want. It is much worse when the intent is harder to name.",
+    lead: "I built Vybemovies because discovery is an interesting search and recommendation problem. A traditional catalog search works when someone knows what they want. It is much worse when the intent is harder to name.",
     detail:
-      "Building it meant thinking through semantic retrieval, embeddings, vector search, and LLM reranking, then personalization and how to judge a result. That includes evaluation, NDCG, using an LLM as a judge, experimentation, and the tradeoff between relevance and latency. The case study is where the system is written down.",
+      "Building it meant thinking through semantic retrieval, embeddings, vector search, and LLM reranking, then personalization and how to judge a result. Average search relevance improved 12%, and highly relevant results went from 52% to 72%. The product has grown to 300 monthly active users. The case study is where the system is written down.",
     promptLabel: "The request",
     prompt: "Something dark and cerebral, but not depressing.",
   },

@@ -1,11 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { getNavItems, site, type NavItem } from "@/content/site";
+import {
+  contactEmail,
+  getNavItems,
+  site,
+  type NavItem,
+} from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const navItems = getNavItems();
@@ -14,17 +20,49 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function itemClass(item: NavItem, active: boolean, mobile = false) {
-  if (item.variant === "contact") {
-    return cn(
-      "inline-flex items-center justify-center bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-highlight hover:text-foreground",
-      mobile && "w-full py-3",
-    );
-  }
+function NavLinks({
+  pathname,
+  onNavigate,
+  firstLinkRef,
+  mobile = false,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+  firstLinkRef?: RefObject<HTMLAnchorElement | null>;
+  mobile?: boolean;
+}) {
+  return (
+    <nav aria-label={mobile ? "Mobile" : "Primary"}>
+      <ul className={cn("flex flex-col", mobile ? "gap-1" : "gap-1")}>
+        {navItems.map((item, index) => {
+          const active = isActive(pathname, item.href);
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                ref={index === 0 ? firstLinkRef : undefined}
+                aria-current={active ? "page" : undefined}
+                onClick={onNavigate}
+                className={itemClass(item, active, mobile)}
+              >
+                <span className="tabular-nums text-subtle">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
 
+function itemClass(item: NavItem, active: boolean, mobile: boolean) {
   return cn(
-    "transition-colors",
-    mobile ? "font-serif text-3xl" : "text-sm",
+    "flex items-baseline gap-3 transition-colors",
+    mobile ? "py-3 font-serif text-3xl" : "py-1.5 text-[0.95rem]",
+    item.variant === "contact" && !mobile && "mt-3 text-accent",
     active ? "text-foreground" : "text-muted hover:text-foreground",
   );
 }
@@ -35,8 +73,6 @@ export function Navbar() {
   const open = openPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const textItems = navItems.filter((item) => !item.variant);
-  const specialItems = navItems.filter((item) => item.variant);
 
   useEffect(() => {
     if (!open) return;
@@ -60,105 +96,89 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
-        <Link href="/" className="text-sm font-medium tracking-tight sm:text-base">
-          {site.name}
-        </Link>
-
-        <div className="flex items-center gap-1 lg:gap-6">
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-            {textItems.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={itemClass(item, active)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <div className="flex items-center gap-2">
-              {specialItems.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={itemClass(item, active)}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </nav>
-          <ThemeToggle />
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="inline-flex h-10 w-10 items-center justify-center text-foreground lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpenPath(open ? null : pathname)}
-          >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-          </button>
+    <>
+      <header className="sticky top-0 z-50 border-b border-line bg-background lg:hidden">
+        <div className="flex h-16 items-center justify-between px-5">
+          <Link href="/" className="font-serif text-lg tracking-tight">
+            {site.name}
+          </Link>
+          <div className="flex items-center">
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center text-foreground"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpenPath(open ? null : pathname)}
+            >
+              {open ? (
+                <X className="h-5 w-5" aria-hidden />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
-
-      {open ? (
-        <>
-          <div
-            className="fixed inset-0 top-16 z-40 bg-foreground/25 lg:hidden"
-            aria-hidden
-            onClick={() => setOpenPath(null)}
-          />
+        {open ? (
           <div
             id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-4rem)] overflow-y-auto bg-background lg:hidden"
+            className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-5 py-8"
           >
-            <nav className="flex flex-col px-6 py-8" aria-label="Mobile">
-              {textItems.map((item, index) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    ref={index === 0 ? firstLinkRef : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(itemClass(item, active, true), "py-3")}
-                    onClick={() => setOpenPath(null)}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <div className="mt-6 flex flex-col gap-3">
-                {specialItems.map((item) => {
-                  const active = isActive(pathname, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={itemClass(item, active, true)}
-                      onClick={() => setOpenPath(null)}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            </nav>
+            <NavLinks
+              pathname={pathname}
+              mobile
+              firstLinkRef={firstLinkRef}
+              onNavigate={() => setOpenPath(null)}
+            />
+            <a
+              href={`mailto:${contactEmail}`}
+              className="mt-10 block text-sm text-muted"
+            >
+              {contactEmail}
+            </a>
           </div>
-        </>
-      ) : null}
-    </header>
+        ) : null}
+      </header>
+
+      <aside className="sticky top-0 hidden h-dvh flex-col justify-between border-r border-line bg-rail px-7 py-8 lg:flex">
+        <div>
+          <Link href="/" className="block">
+            <span className="relative mb-4 block h-14 w-14 overflow-hidden rounded-full bg-highlight">
+              <Image
+                src="/images/ebenezer-nkrumah.jpg"
+                alt=""
+                fill
+                preload
+                sizes="56px"
+                className="object-cover object-[center_18%]"
+              />
+            </span>
+            <span className="block font-serif text-[1.45rem] leading-tight tracking-tight">
+              {site.name}
+            </span>
+          </Link>
+          <p className="mt-2 text-sm text-muted">
+            {site.role}
+            <span aria-hidden> · </span>
+            {site.employer}
+          </p>
+          <p className="mt-1 text-sm text-subtle">{site.location}</p>
+          <div className="mt-10">
+            <NavLinks pathname={pathname} />
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <a
+            href={`mailto:${contactEmail}`}
+            className="min-w-0 truncate text-sm text-muted transition-colors hover:text-foreground"
+          >
+            {contactEmail}
+          </a>
+          <ThemeToggle />
+        </div>
+      </aside>
+    </>
   );
 }

@@ -13,7 +13,7 @@ export const metadata = createMetadata({
 
 export default function ExperiencePage() {
   return (
-    <Container className="pb-24">
+    <Container className="pb-20">
       <PageHeader
         eyebrow="Experience"
         title="From how systems work to what they should do"
