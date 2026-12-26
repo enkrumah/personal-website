@@ -9,8 +9,8 @@ import {
  * Contact delivery.
  *
  * Set CONTACT_WEBHOOK_URL to an endpoint that accepts
- * JSON { name, email, message, source }. Until it is set, submissions
- * are validated and not delivered.
+ * JSON { name, email, message, source }. Until it is set, the contact
+ * page hides the form and submissions are validated and not delivered.
  *
  * Spam prevention today:
  * - Honeypot field (`website`). Filled submissions are acknowledged and dropped.

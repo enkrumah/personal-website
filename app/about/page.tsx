@@ -118,7 +118,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8">
               <TrackedCTA
-                href="/work/vybemoves"
+                href="/work/vybemovies"
                 event={analyticsEvents.vybemovesCaseStudyOpened}
                 properties={{ source: "about" }}
                 variant="text"
@@ -174,7 +174,7 @@ export default function AboutPage() {
           id="about-education"
           className="mt-14 sm:mt-16"
           eyebrow="Education"
-          title="Education"
+          title="Two schools, two fields."
         />
         <ol className="mt-8 divide-y divide-line border-t border-line">
           {education.map((item) => (

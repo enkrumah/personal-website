@@ -6,7 +6,7 @@ import VybemovesCaseStudy from "@/content/projects/vybemoves.mdx";
  * A project with caseStudy: true still 404s until its component is listed here.
  */
 const caseStudies: Record<string, ComponentType> = {
-  vybemoves: VybemovesCaseStudy,
+  vybemovies: VybemovesCaseStudy,
 };
 
 export function hasCaseStudy(slug: string) {

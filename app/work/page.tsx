@@ -18,8 +18,8 @@ export default function WorkPage() {
     <Container className="pb-20">
       <PageHeader
         eyebrow="Work"
-        title="Vybemovies"
-        description="One product so far. Discovery for when you know the feeling and not the title."
+        title="One product so far"
+        description="Discovery for when you know the feeling and not the title."
       />
       <ProjectList projects={projects} />
       <AnalyticsEvent event={analyticsEvents.workViewed} />

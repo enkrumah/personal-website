@@ -73,6 +73,7 @@ export function Navbar() {
   const open = openPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -81,6 +82,32 @@ export function Navbar() {
       if (event.key === "Escape") {
         setOpenPath(null);
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const header = headerRef.current;
+      if (!header) return;
+
+      const focusable = [
+        ...header.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((element) => !element.hasAttribute("disabled"));
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -97,7 +124,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-background lg:hidden">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 border-b border-line bg-background lg:hidden"
+      >
         <div className="flex h-16 items-center justify-between px-5">
           <Link href="/" className="font-serif text-lg tracking-tight">
             {site.name}

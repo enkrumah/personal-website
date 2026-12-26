@@ -23,7 +23,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "vybemoves",
+    slug: "vybemovies",
     name: "Vybemovies",
     summary:
       "An AI-powered discovery product for movies, series, and anime, live at vybemovies.com. Search in natural language, then refine what to watch through taste, lists, and where to watch. It has grown to 300 monthly active users.",

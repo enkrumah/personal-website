@@ -141,7 +141,7 @@ export const evaluationLoop: ArchitectureStep[] = [
   },
   {
     title: "Ranking metrics",
-    body: "NDCG, precision, recall, and MRR describe the ordering. Average search relevance improved 12%, and highly relevant results went from 52% to 72%.",
+    body: "NDCG, precision, recall, and MRR describe the ordering.",
   },
   {
     title: "Failure analysis",
@@ -164,7 +164,7 @@ export const evaluation: DetailItem[] = [
   },
   {
     title: "NDCG, Precision, Recall, and MRR",
-    body: "Ranking and retrieval metrics used with ground-truth evaluation. Average search relevance improved 12%, and highly relevant results went from 52% to 72%.",
+    body: "Ranking and retrieval metrics used with ground-truth evaluation.",
   },
   {
     title: "LLM-as-judge",
@@ -222,7 +222,7 @@ export const building: DetailItem[] = [
   },
   {
     title: "What is public",
-    body: "Vybemovies is live at vybemovies.com, with 300 monthly active users. Average search relevance improved 12%, and highly relevant results went from 52% to 72%.",
+    body: "Vybemovies is live at vybemovies.com, with 300 monthly active users.",
   },
   {
     title: "Where it started",

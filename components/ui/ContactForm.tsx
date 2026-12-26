@@ -133,7 +133,7 @@ export function ContactForm({ deliveryReady }: { deliveryReady: boolean }) {
         </p>
       </noscript>
 
-      <div className="sr-only" aria-hidden="true">
+      <div hidden>
         <label htmlFor={`${formId}-website`}>Website</label>
         <input
           id={`${formId}-website`}
@@ -141,6 +141,7 @@ export function ContactForm({ deliveryReady }: { deliveryReady: boolean }) {
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          aria-hidden="true"
           value={website}
           onChange={(event) => setWebsite(event.target.value)}
         />

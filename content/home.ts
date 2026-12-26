@@ -11,16 +11,16 @@ export const home = {
   },
   metrics: [
     {
+      value: "300",
+      label: "Monthly active users on Vybemovies, the product I built.",
+    },
+    {
       value: "150",
       label: "Enterprise customers on the Microsoft connectors and APIs.",
     },
     {
       value: "30%",
       label: "Usage growth in eight months on that same work.",
-    },
-    {
-      value: "300",
-      label: "Monthly active users on Vybemovies, the product I built.",
     },
   ],
   proof: [
@@ -102,7 +102,7 @@ export const home = {
       "You can describe a feeling instead of a title. It finds movies, series, and anime. It is live at vybemovies.com, with 300 monthly active users.",
     action: "View the case study",
     visit: "Try Vybemovies",
-    href: "/work/vybemoves",
+    href: "/work/vybemovies",
     productUrl: "https://vybemovies.com",
   },
   contact: {

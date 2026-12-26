@@ -52,10 +52,25 @@ export default function ContactPage() {
         </div>
       </div>
       <div className="mt-16 max-w-xl border-t border-line pt-16">
-        <h2 className="font-serif text-3xl tracking-tight">Send a note</h2>
-        <div className="mt-6">
-          <ContactForm deliveryReady={formReady} />
-        </div>
+        {formReady ? (
+          <>
+            <h2 className="font-serif text-3xl tracking-tight">Send a note</h2>
+            <div className="mt-6">
+              <ContactForm deliveryReady />
+            </div>
+          </>
+        ) : (
+          <p className="max-w-xl text-base leading-7 text-muted">
+            Email is the way to reach me. Write to{" "}
+            <a
+              href={`mailto:${contactEmail}`}
+              className="underline decoration-line underline-offset-4"
+            >
+              {contactEmail}
+            </a>
+            .
+          </p>
+        )}
       </div>
     </Container>
   );

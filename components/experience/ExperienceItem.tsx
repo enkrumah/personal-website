@@ -38,6 +38,18 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
           <p className="text-lg leading-relaxed text-pretty text-muted">
             {experience.summary}
           </p>
+          {experience.highlights.length > 0 ? (
+            <ul className="mt-6 max-w-3xl space-y-3">
+              {experience.highlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="text-sm leading-6 text-pretty text-muted"
+                >
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {experience.focus ? (
             <ul className="mt-6 flex flex-wrap gap-2">
               {experience.focus.map((item) => (

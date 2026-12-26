@@ -34,7 +34,7 @@ npm run build
 Copy `.env.example` only if you have real values. Leave both unset otherwise.
 
 - `NEXT_PUBLIC_SITE_URL` — production origin, no trailing slash. Development uses `http://localhost:3000` for canonical URLs, Open Graph, the sitemap, and JSON-LD. A production build without this variable omits those absolute URLs instead of advertising localhost. The Open Graph image is served at `/og` and is only referenced once this is set.
-- `CONTACT_WEBHOOK_URL` — JSON endpoint `{ name, email, message, source }`. Until it is set, the form stays on the page with submit disabled and asks people to email. It does not pretend a message was sent.
+- `CONTACT_WEBHOOK_URL` — JSON endpoint `{ name, email, message, source }`. Until it is set, the contact page keeps email as the path and does not show the form.
 
 Do not commit `.env`.
 

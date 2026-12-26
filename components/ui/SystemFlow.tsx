@@ -75,8 +75,6 @@ export function SystemFlow({
             className="border-b border-line px-5 py-5 last:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0"
           >
             <h3 className="font-serif text-2xl tracking-tight">{branch.mode.name}</h3>
-            <p className="mt-2 text-sm leading-5 text-subtle">{branch.mode.method}</p>
-            <p className="mt-3 text-sm leading-6 text-muted">{branch.mode.body}</p>
             {branch.steps.length > 0 ? (
               <ol className="mt-5 space-y-4 border-t border-line pt-5">
                 {branch.steps.map((step) => (

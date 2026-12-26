@@ -21,8 +21,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
 
-  if (!project) {
-    return {};
+  if (!project || !project.caseStudy) {
+    notFound();
   }
 
   return createMetadata({
