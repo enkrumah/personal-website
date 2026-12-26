@@ -8,13 +8,13 @@ export function Hero() {
     <section>
       <Container className="pt-10 sm:pt-14">
         <figure className="mb-6 lg:hidden">
-          <div className="relative h-24 w-24 overflow-hidden rounded-full bg-highlight">
+          <div className="relative h-40 w-40 overflow-hidden rounded-full bg-highlight">
             <Image
               src="/images/ebenezer-nkrumah.jpg"
               alt="Ebenezer Nkrumah"
               fill
               preload
-              sizes="96px"
+              sizes="160px"
               className="object-cover object-[center_18%]"
             />
           </div>

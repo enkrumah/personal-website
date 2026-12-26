@@ -175,13 +175,13 @@ export function Navbar() {
       <aside className="sticky top-0 hidden h-dvh flex-col justify-between border-r border-line bg-rail px-7 py-8 lg:flex">
         <div>
           <Link href="/" className="block">
-            <span className="relative mb-4 block h-14 w-14 overflow-hidden rounded-full bg-highlight">
+            <span className="relative mb-4 block h-32 w-32 overflow-hidden rounded-full bg-highlight">
               <Image
                 src="/images/ebenezer-nkrumah.jpg"
                 alt=""
                 fill
                 preload
-                sizes="56px"
+                sizes="128px"
                 className="object-cover object-[center_18%]"
               />
             </span>
