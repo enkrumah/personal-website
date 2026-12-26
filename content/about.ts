@@ -67,8 +67,8 @@ export const about = {
       body: "I grew up with Ghanaian food and still love cooking it, but I also enjoy experimenting with dishes and techniques from other cuisines. Cooking for me is part tradition, part curiosity, and part experimentation.",
     },
     {
-      title: "Watches",
-      body: "I'm drawn to watches for their design, engineering, craftsmanship, and history. More than anything, I like the idea that an object can become tied to a particular chapter of your life and gain meaning through the memories attached to it.",
+      title: "Wine",
+      body: "I'm drawn to wine for its craftsmanship, history, and sense of place. I find it fascinating how the same grape can express itself so differently depending on where it's grown and the hands that shape it. More than anything, I appreciate how a bottle can become part of a memorable meal, a conversation, or a moment shared with others. I'm always open to recommendations.",
     },
   ],
   closing:
