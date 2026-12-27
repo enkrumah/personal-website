@@ -47,7 +47,7 @@ export function ProjectCard({
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           {project.caseStudy ? (
-            <CTA href={`/work/${project.slug}`}>View the case study</CTA>
+            <CTA href={`/work/${project.slug}`}>View Case Study</CTA>
           ) : null}
           {project.productUrl ? (
             project.productVisitedEvent ? (

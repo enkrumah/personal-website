@@ -59,21 +59,24 @@ export default function ResumePage() {
   return (
     <Container className="pb-20">
       <article>
-        <header className="grid items-start gap-8 pt-12 pb-12 sm:pt-16 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-          <figure className="w-44 sm:w-56 lg:w-full">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-highlight">
+        <header className="grid items-start gap-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
+          <figure className="lg:hidden">
+            <div className="relative h-40 w-40 overflow-hidden rounded-full bg-highlight ring-1 ring-line">
               <Image
                 src="/images/ebenezer-nkrumah.jpg"
                 alt="Ebenezer Nkrumah"
                 fill
                 preload
-                sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 176px"
+                sizes="160px"
                 className="object-cover object-[center_18%]"
               />
             </div>
           </figure>
-          <div className="lg:order-first">
-            <h1 className="font-serif text-4xl tracking-tight text-balance sm:text-6xl">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
+              Résumé
+            </p>
+            <h1 className="mt-3 font-serif text-4xl tracking-tight text-balance sm:text-6xl">
               Ebenezer A. Nkrumah
             </h1>
             <p className="mt-3 text-lg text-muted">{site.role}</p>
@@ -92,7 +95,7 @@ export default function ResumePage() {
                   event={analyticsEvents.contactInitiated}
                   properties={{ channel: "resume" }}
                   variant="text"
-                  className="h-5 w-fit justify-start px-0! py-0! text-sm font-normal"
+                  className="h-5 w-fit justify-start text-sm font-normal"
                 >
                   {contactEmail}
                 </TrackedCTA>
@@ -113,7 +116,7 @@ export default function ResumePage() {
                   external
                   showExternalIcon={false}
                   variant="text"
-                  className="h-5 w-fit justify-start px-0! py-0! text-sm font-normal"
+                  className="h-5 w-fit justify-start text-sm font-normal"
                 >
                   linkedin.com/in/ebenezernkrumaha
                 </TrackedCTA>
@@ -134,7 +137,7 @@ export default function ResumePage() {
                   external
                   showExternalIcon={false}
                   variant="text"
-                  className="h-5 w-fit justify-start px-0! py-0! text-sm font-normal"
+                  className="h-5 w-fit justify-start text-sm font-normal"
                 >
                   github.com/enkrumah
                 </TrackedCTA>
@@ -160,7 +163,9 @@ export default function ResumePage() {
                 className="grid gap-3 border-t border-line py-8 sm:grid-cols-12 sm:gap-8"
               >
                 <div className="sm:col-span-4">
-                  <p className="text-sm text-subtle">{item.dates}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-subtle">
+                    {item.dates}
+                  </p>
                   <p className="mt-2 flex items-center gap-2 font-medium">
                     <CompanyMark company={item.company} />
                     {companySites[item.company] ? (
@@ -216,7 +221,9 @@ export default function ResumePage() {
                 className="grid gap-3 border-t border-line py-8 sm:grid-cols-12 sm:gap-8"
               >
                 <div className="sm:col-span-4">
-                  <p className="text-sm text-subtle">{item.dates}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-subtle">
+                    {item.dates}
+                  </p>
                   <p className="mt-2 text-sm text-muted">{item.location}</p>
                 </div>
                 <div className="sm:col-span-8">
@@ -249,11 +256,11 @@ export default function ResumePage() {
           <div className="mt-6 space-y-8">
             {skillGroups.map((group) => (
               <div key={group.label}>
-                <h3 className="text-sm font-medium text-foreground">
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-subtle">
                   {group.label}
                 </h3>
                 <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
-                  {group.items.join(", ")}
+                  {group.items.join(" · ")}
                 </p>
               </div>
             ))}
@@ -278,7 +285,7 @@ export default function ResumePage() {
             <p className="mt-3 text-sm">
               {resumeProject.links.map((link, index) => (
                 <span key={link.href}>
-                  {index > 0 ? <span className="text-subtle">, </span> : null}
+                  {index > 0 ? <span className="text-subtle"> · </span> : null}
                   <TrackedCTA
                     href={link.href}
                     event={
@@ -325,7 +332,9 @@ export default function ResumePage() {
                 key={item.name}
                 className="grid gap-2 border-b border-line py-5 sm:grid-cols-12 sm:gap-8"
               >
-                <p className="text-sm text-subtle sm:col-span-4">{item.dates}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-subtle sm:col-span-4">
+                  {item.dates}
+                </p>
                 <div className="sm:col-span-8">
                   <p className="font-medium">{item.name}</p>
                   <p className="mt-1 text-sm text-muted">{item.issuer}</p>

@@ -12,7 +12,9 @@ export function PageHeader({
   return (
     <header className="pt-12 pb-12 sm:pt-16 sm:pb-16">
       {eyebrow ? (
-        <p className="text-sm text-subtle">{eyebrow}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
+          {eyebrow}
+        </p>
       ) : null}
       <h1
         className={cn(

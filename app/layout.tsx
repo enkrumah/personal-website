@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { Figtree, Libre_Caslon_Text } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+const sans = Figtree({
   subsets: ["latin"],
-  variable: "--font-schibsted",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const serif = Newsreader({
+const serif = Libre_Caslon_Text({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
+  weight: ["400", "700"],
+  variable: "--font-caslon",
   display: "swap",
 });
 
@@ -64,8 +64,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e7edf1" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a222c" },
+    { media: "(prefers-color-scheme: light)", color: "#efe8dc" },
+    { media: "(prefers-color-scheme: dark)", color: "#10151e" },
   ],
   colorScheme: "light dark",
 };
@@ -86,12 +86,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <div className="flex min-h-full flex-col">
+          <div className="lg:grid lg:min-h-full lg:grid-cols-[18rem_minmax(0,1fr)]">
             <Navbar />
-            <main id="content" className="flex-1 scroll-mt-20">
-              {children}
-            </main>
-            <Footer />
+            <div className="flex min-h-full flex-col">
+              <main id="content" className="flex-1 scroll-mt-20 lg:scroll-mt-0">
+                {children}
+              </main>
+              <Footer />
+            </div>
           </div>
         </ThemeProvider>
       </body>

@@ -16,7 +16,7 @@ export function CaseStudyFigure({
 }) {
   return (
     <figure className="mt-10 max-w-4xl">
-      <div className="bg-[#10151e]">
+      <div className="overflow-hidden border border-line bg-[#10151e]">
         <Image
           src={src}
           alt={alt}

@@ -25,9 +25,9 @@ export default function HomePage() {
       <Hero />
       <section id="experience" className="pb-6">
         <Container>
-          <div className="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-16">
+          <div className="border-t border-line pt-14 sm:pt-16">
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">
+              <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
                 {home.experience.eyebrow}
               </h2>
               <CTA href="/experience" variant="text">
@@ -42,7 +42,10 @@ export default function HomePage() {
         <section id="vybemoves" className="pb-6">
           <Container>
             <div className="border-t border-line pt-14 sm:pt-16">
-              <h2 className="max-w-2xl font-serif text-3xl tracking-tight text-balance sm:text-4xl">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
+                {home.vybemoves.eyebrow}
+              </p>
+              <h2 className="mt-3 max-w-2xl font-serif text-3xl tracking-tight text-balance sm:text-4xl">
                 {home.vybemoves.title}
               </h2>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
@@ -57,7 +60,7 @@ export default function HomePage() {
               <Link
                 href={home.vybemoves.href}
                 aria-label="View the Vybemovies case study"
-                className="mt-8 block"
+                className="mt-8 block transition-opacity duration-200 hover:opacity-90"
               >
                 <ProjectVisual
                   name={project.name}

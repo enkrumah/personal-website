@@ -17,7 +17,8 @@ export default function WorkPage() {
   return (
     <Container className="pb-20">
       <PageHeader
-        title="A discovery product I built"
+        eyebrow="Work"
+        title="One product so far"
         description="Discovery for when you know the feeling and not the title."
       />
       <ProjectList projects={projects} />

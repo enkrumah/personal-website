@@ -21,7 +21,7 @@ export function ProjectVisual({
 }) {
   if (imageSrc) {
     return (
-      <div className="w-full bg-[#10151e]">
+      <div className="w-full overflow-hidden border border-line bg-[#10151e]">
         <Image
           src={imageSrc}
           alt={imageAlt}
@@ -45,7 +45,9 @@ export function ProjectVisual({
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 border-t border-white/10 bg-[#1c1916] px-5 py-4 sm:px-6">
         <p className="font-serif text-2xl sm:text-3xl">{name}</p>
-        <p className="text-sm text-white/70">Screenshot placeholder</p>
+        <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">
+          Screenshot placeholder
+        </p>
       </div>
       <span className="sr-only">{imageAlt}</span>
     </div>

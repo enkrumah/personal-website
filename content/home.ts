@@ -4,7 +4,7 @@
  */
 export const home = {
   hero: {
-    kicker: "Product Manager in Seattle",
+    kicker: "Product Manager · Seattle",
     title: "Ebenezer Nkrumah",
     work: "I work on recommendations and personalization.",
     lede: "At Expedia Group, I work on Trip Completion across Attach and Packages, helping travelers discover, book, and get more from the trip.",

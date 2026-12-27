@@ -14,7 +14,7 @@ export function ArchitectureDiagram({
 }) {
   return (
     <figure className="mt-8 border border-line bg-card">
-      <figcaption className="border-b border-line px-5 py-4 text-sm text-subtle">
+      <figcaption className="border-b border-line px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-subtle">
         {caption}
       </figcaption>
       <ol className="ml-6 border-l border-line py-3">
@@ -41,7 +41,9 @@ export function ArchitectureDiagram({
       </ol>
       {technologies && technologies.length > 0 ? (
         <div className="border-t border-line px-5 py-4">
-          <p className="text-sm text-subtle">Technology</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
+            Technology
+          </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {technologies.map((technology) => (
               <li

@@ -8,7 +8,7 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       className={cn(
         "border-t border-line",
         experience.current
-          ? "-mx-5 bg-highlight px-5 py-12 lg:-mx-10 lg:px-10"
+          ? "-mx-5 bg-highlight px-5 py-12 lg:-mx-12 lg:px-12"
           : "py-10",
       )}
     >
@@ -23,10 +23,15 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
             {experience.company}
           </h2>
           <p className="mt-3 text-sm text-muted">{experience.role}</p>
-          <p className="mt-2 text-sm text-subtle">{experience.dates}</p>
-          <p className="mt-1 text-sm text-subtle">{experience.location}</p>
+          <p className="mt-2 text-sm text-subtle">
+            {experience.dates}
+            <span aria-hidden> · </span>
+            {experience.location}
+          </p>
           {experience.current ? (
-            <p className="mt-2 text-sm text-accent">Current role</p>
+            <p className="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-subtle">
+              Current
+            </p>
           ) : null}
         </div>
         <div className="lg:col-span-8">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -25,7 +26,7 @@ type CTAProps = {
   children: ReactNode;
   variant?: CtaVariant;
   external?: boolean;
-  /** Kept so existing callers can hide a former external icon. */
+  /** Keeps the new-tab behavior without the arrow, for inline text links. */
   showExternalIcon?: boolean;
   download?: string;
   className?: string;
@@ -37,6 +38,7 @@ export function CTA({
   children,
   variant = "primary",
   external = false,
+  showExternalIcon = true,
   download,
   className,
   onClick,
@@ -45,6 +47,9 @@ export function CTA({
   const content = (
     <>
       {children}
+      {external && showExternalIcon ? (
+        <ArrowUpRight className="h-4 w-4" aria-hidden />
+      ) : null}
       {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
     </>
   );

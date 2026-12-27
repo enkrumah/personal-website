@@ -20,6 +20,7 @@ export default function ContactPage() {
   return (
     <Container className="pb-20">
       <PageHeader
+        eyebrow="Contact"
         title="Tell me what you are working on."
         description="I want to talk about search, recommendations, and other consumer products."
       />
