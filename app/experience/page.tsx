@@ -15,7 +15,6 @@ export default function ExperiencePage() {
   return (
     <Container className="pb-20">
       <PageHeader
-        eyebrow="Experience"
         title="From how systems work to what they should do"
         description="Math and computer science at Fisk, engineering at Apple, technical product work at Microsoft, an MBA at Emory, an internship at ServiceNow, and now recommendations at Expedia Group."
       />

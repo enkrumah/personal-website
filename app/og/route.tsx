@@ -15,20 +15,19 @@ export function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#152033",
-          color: "#f4efe6",
+          background: "#e7edf1",
+          color: "#1c2430",
           padding: "72px",
         }}
       >
         <div
           style={{
-            fontSize: 20,
-            letterSpacing: 4,
-            color: "#c5d4e8",
+            fontSize: 24,
+            color: "#b44512",
             fontFamily: "sans-serif",
           }}
         >
-          {site.role.toUpperCase()}
+          {site.role}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, fontFamily: "Georgia, serif" }}>
@@ -39,7 +38,7 @@ export function GET() {
               marginTop: 28,
               fontSize: 30,
               lineHeight: 1.35,
-              color: "#d5deea",
+              color: "#4e5b6a",
               maxWidth: 860,
               fontFamily: "sans-serif",
             }}

@@ -1,17 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import {
-  contactEmail,
-  getNavItems,
-  site,
-  type NavItem,
-} from "@/content/site";
+import { contactEmail, getNavItems, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const navItems = getNavItems();
@@ -33,7 +27,11 @@ function NavLinks({
 }) {
   return (
     <nav aria-label={mobile ? "Mobile" : "Primary"}>
-      <ul className={cn("flex flex-col", mobile ? "gap-1" : "gap-1")}>
+      <ul
+        className={cn(
+          mobile ? "flex flex-col gap-1" : "flex items-center gap-6",
+        )}
+      >
         {navItems.map((item, index) => {
           const active = isActive(pathname, item.href);
           return (
@@ -43,11 +41,8 @@ function NavLinks({
                 ref={index === 0 ? firstLinkRef : undefined}
                 aria-current={active ? "page" : undefined}
                 onClick={onNavigate}
-                className={itemClass(item, active, mobile)}
+                className={itemClass(active, mobile)}
               >
-                <span className="tabular-nums text-subtle">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 {item.label}
               </Link>
             </li>
@@ -58,12 +53,13 @@ function NavLinks({
   );
 }
 
-function itemClass(item: NavItem, active: boolean, mobile: boolean) {
+function itemClass(active: boolean, mobile: boolean) {
   return cn(
-    "flex items-baseline gap-3 transition-colors",
-    mobile ? "py-3 font-serif text-3xl" : "py-1.5 text-[0.95rem]",
-    item.variant === "contact" && !mobile && "mt-3 text-accent",
-    active ? "text-foreground" : "text-muted hover:text-foreground",
+    "transition-colors",
+    mobile ? "block py-3 font-serif text-3xl" : "text-[0.95rem]",
+    active
+      ? "text-foreground underline decoration-line underline-offset-4"
+      : "text-muted hover:text-foreground",
   );
 }
 
@@ -123,92 +119,56 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        className="sticky top-0 z-50 border-b border-line bg-background lg:hidden"
-      >
-        <div className="flex h-16 items-center justify-between px-5">
-          <Link href="/" className="font-serif text-lg tracking-tight">
-            {site.name}
-          </Link>
-          <div className="flex items-center">
-            <ThemeToggle />
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center text-foreground"
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpenPath(open ? null : pathname)}
-            >
-              {open ? (
-                <X className="h-5 w-5" aria-hidden />
-              ) : (
-                <Menu className="h-5 w-5" aria-hidden />
-              )}
-            </button>
-          </div>
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-line bg-background/95 backdrop-blur-sm"
+    >
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 lg:px-10">
+        <Link href="/" className="font-serif text-xl tracking-tight">
+          {site.name}
+        </Link>
+        <div className="hidden items-center gap-6 lg:flex">
+          <NavLinks pathname={pathname} />
+          <ThemeToggle />
         </div>
-        {open ? (
-          <div
-            id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-5 py-8"
+        <div className="flex items-center lg:hidden">
+          <ThemeToggle />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center text-foreground"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpenPath(open ? null : pathname)}
           >
-            <NavLinks
-              pathname={pathname}
-              mobile
-              firstLinkRef={firstLinkRef}
-              onNavigate={() => setOpenPath(null)}
-            />
-            <a
-              href={`mailto:${contactEmail}`}
-              className="mt-10 block text-sm text-muted"
-            >
-              {contactEmail}
-            </a>
-          </div>
-        ) : null}
-      </header>
-
-      <aside className="sticky top-0 hidden h-dvh flex-col justify-between border-r border-line bg-rail px-7 py-8 lg:flex">
-        <div>
-          <Link href="/" className="block">
-            <span className="relative mb-4 block h-32 w-32 overflow-hidden rounded-full bg-highlight">
-              <Image
-                src="/images/ebenezer-nkrumah.jpg"
-                alt=""
-                fill
-                preload
-                sizes="128px"
-                className="object-cover object-[center_18%]"
-              />
-            </span>
-            <span className="block font-serif text-[1.45rem] leading-tight tracking-tight">
-              {site.name}
-            </span>
-          </Link>
-          <p className="mt-2 text-sm text-muted">
-            {site.role}
-            <span aria-hidden> · </span>
-            {site.employer}
-          </p>
-          <p className="mt-1 text-sm text-subtle">{site.location}</p>
-          <div className="mt-10">
-            <NavLinks pathname={pathname} />
-          </div>
+            {open ? (
+              <X className="h-5 w-5" aria-hidden />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden />
+            )}
+          </button>
         </div>
-        <div className="flex items-center justify-between gap-3">
+      </div>
+      {open ? (
+        <div
+          id="mobile-navigation"
+          className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-4rem)] overflow-y-auto bg-background px-5 py-8 lg:hidden"
+        >
+          <NavLinks
+            pathname={pathname}
+            mobile
+            firstLinkRef={firstLinkRef}
+            onNavigate={() => setOpenPath(null)}
+          />
           <a
             href={`mailto:${contactEmail}`}
-            className="min-w-0 truncate text-sm text-muted transition-colors hover:text-foreground"
+            className="mt-10 block text-sm text-muted"
           >
             {contactEmail}
           </a>
-          <ThemeToggle />
         </div>
-      </aside>
-    </>
+      ) : null}
+    </header>
   );
 }

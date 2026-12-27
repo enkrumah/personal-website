@@ -16,9 +16,7 @@ export function ExperiencePreview({ items }: { items: Experience[] }) {
             <p className="text-sm text-muted">
               {item.role}
               {item.current ? (
-                <span className="ml-3 text-xs font-medium uppercase tracking-[0.14em] text-subtle">
-                  Current
-                </span>
+                <span className="ml-3 text-sm text-accent">Current</span>
               ) : null}
             </p>
             {item.current && item.preview ? (

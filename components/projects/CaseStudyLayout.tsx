@@ -48,10 +48,7 @@ export function CaseStudyLayout({
           </Link>
         </div>
         <header className="pt-8">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
-            Case study
-          </p>
-          <h1 className="mt-3 max-w-4xl font-serif text-5xl tracking-tight text-balance sm:text-6xl">
+          <h1 className="max-w-4xl font-serif text-5xl tracking-tight text-balance sm:text-6xl">
             {project.name}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">

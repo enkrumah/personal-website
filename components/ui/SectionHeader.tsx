@@ -24,11 +24,15 @@ export function SectionHeader({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           {eyebrow ? (
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-subtle">
-              {eyebrow}
-            </p>
+            <p className="text-sm text-subtle">{eyebrow}</p>
           ) : null}
-          <h2 className="mt-3 max-w-3xl font-serif text-3xl tracking-tight text-balance text-foreground sm:text-4xl">
+          <h2
+            className={
+              eyebrow
+                ? "mt-3 max-w-3xl font-serif text-3xl tracking-tight text-balance text-foreground sm:text-4xl"
+                : "max-w-3xl font-serif text-3xl tracking-tight text-balance text-foreground sm:text-4xl"
+            }
+          >
             {title}
           </h2>
         </div>

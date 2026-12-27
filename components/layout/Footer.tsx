@@ -1,7 +1,7 @@
 "use client";
 
 import { track, analyticsEvents } from "@/lib/analytics";
-import { githubUrl, linkedInUrl, site } from "@/content/site";
+import { contactEmail, githubUrl, linkedInUrl, site } from "@/content/site";
 
 const linkClass =
   "text-sm text-muted transition-colors hover:text-foreground";
@@ -9,10 +9,13 @@ const linkClass =
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-line">
-      <div className="flex flex-col gap-4 px-5 py-8 sm:flex-row sm:items-baseline sm:justify-between lg:px-12">
-        <p className="text-sm text-subtle">
-          © 2026 {site.name}
-        </p>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-baseline sm:justify-between lg:px-10">
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-subtle">© 2026 {site.name}</p>
+          <a href={`mailto:${contactEmail}`} className={linkClass}>
+            {contactEmail}
+          </a>
+        </div>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li>
             <a
